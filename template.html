@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HDHub4u - Movie Download Site</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #111;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ff0000;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff0000;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .nav-links a:hover {
+            color: #ff0000;
+        }
+        .categories {
+            display: flex;
+            justify-content: space-around;
+            background-color: #222;
+            padding: 10px;
+            flex-wrap: wrap;
+        }
+        .category-btn {
+            background-color: #333;
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .category-btn:hover {
+            background-color: #ff0000;
+        }
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            background-color: #111;
+        }
+        .search-bar input {
+            padding: 10px;
+            width: 300px;
+            border: none;
+            border-radius: 5px;
+        }
+        .warning {
+            background-color: #ff0000;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+        }
+        .latest-releases {
+            padding: 20px;
+        }
+        .releases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .movie-card {
+            background-color: #222;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .movie-poster {
+            width: 100%;
+            height: 300px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .movie-title {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        .movie-details {
+            font-size: 12px;
+            color: #ccc;
+        }
+        .disclaimer {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background-color: #333;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">HDHub4u</a>
+        <div class="nav-links">
+            <a href="#">Disclaimer</a>
+            <a href="#">How to Download?</a>
+            <a href="#">Join our Group!</a>
+            <a href="#">Movie Request Page</a>
+        </div>
+    </header>
+
+    <!-- Categories -->
+    <nav class="categories">
+        <button class="category-btn">4KHDub</button>
+        <button class="category-btn">HDHub4u</button>
+        <button class="category-btn">Bollywood</button>
+        <button class="category-btn">Hollywood</button>
+        <button class="category-btn">Hindi Dubbed</button>
+        <button class="category-btn">South Hindi</button>
+        <button class="category-btn">Web Series</button>
+        <button class="category-btn">18+</button>
+        <button class="category-btn">Genres</button>
+        <select class="category-btn">
+            <option>Search</option>
+        </select>
+    </nav>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search here...">
+    </div>
+
+    <!-- Warning -->
+    <div class="warning">
+        Avoid Fake copies of HDHub4u on Google. Always use HDHub4u.tv With VPN to get Official Domain & Follow us on Discord for Latest Updates.
+    </div>
+
+    <!-- Latest Releases -->
+    <section class="latest-releases">
+        <h2>Latest Releases</h2>
+        <div class="releases-grid">
+            {% for item in movies %}
+            <div class="movie-card">
+                <a href="{{ item.a['href'] }}" target="_blank">
+                    <div class="movie-poster" style="background-image: url('{{ item.img['src'] }}'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">{{ item.p.text }}</div>
+                <div class="movie-details">{{ item.details|default('No details available') }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Disclaimer Popup -->
+    <div class="disclaimer" id="disclaimer">
+        <p>This is a sample site for educational purposes only. Do not use for illegal activities.</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const movieCards = document.querySelectorAll('.movie-card');
+
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                movieCards.forEach(card => {
+                    const title = card.querySelector('.movie-title').textContent.toLowerCase();
+                    const details = card.querySelector('.movie-details').textContent.toLowerCase();
+                    if (title.includes(searchTerm) || details.includes(searchTerm)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    alert('Navigating to ' + this.textContent + ' category');
+                });
+            });
+
+            document.querySelector('.disclaimer').addEventListener('click', function() {
+                this.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

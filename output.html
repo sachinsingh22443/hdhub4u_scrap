@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HDHub4u - Movie Download Site</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #111;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ff0000;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff0000;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .nav-links a:hover {
+            color: #ff0000;
+        }
+        .categories {
+            display: flex;
+            justify-content: space-around;
+            background-color: #222;
+            padding: 10px;
+            flex-wrap: wrap;
+        }
+        .category-btn {
+            background-color: #333;
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .category-btn:hover {
+            background-color: #ff0000;
+        }
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            background-color: #111;
+        }
+        .search-bar input {
+            padding: 10px;
+            width: 300px;
+            border: none;
+            border-radius: 5px;
+        }
+        .warning {
+            background-color: #ff0000;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+        }
+        .latest-releases {
+            padding: 20px;
+        }
+        .releases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .movie-card {
+            background-color: #222;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .movie-poster {
+            width: 100%;
+            height: 300px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .movie-title {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        .movie-details {
+            font-size: 12px;
+            color: #ccc;
+        }
+        .disclaimer {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background-color: #333;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">HDHub4u</a>
+        <div class="nav-links">
+            <a href="#">Disclaimer</a>
+            <a href="#">How to Download?</a>
+            <a href="#">Join our Group!</a>
+            <a href="#">Movie Request Page</a>
+        </div>
+    </header>
+
+    <!-- Categories -->
+    <nav class="categories">
+        <button class="category-btn">4KHDub</button>
+        <button class="category-btn">HDHub4u</button>
+        <button class="category-btn">Bollywood</button>
+        <button class="category-btn">Hollywood</button>
+        <button class="category-btn">Hindi Dubbed</button>
+        <button class="category-btn">South Hindi</button>
+        <button class="category-btn">Web Series</button>
+        <button class="category-btn">18+</button>
+        <button class="category-btn">Genres</button>
+        <select class="category-btn">
+            <option>Search</option>
+        </select>
+    </nav>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search here...">
+    </div>
+
+    <!-- Warning -->
+    <div class="warning">
+        Avoid Fake copies of HDHub4u on Google. Always use HDHub4u.tv With VPN to get Official Domain & Follow us on Discord for Latest Updates.
+    </div>
+
+    <!-- Latest Releases -->
+    <section class="latest-releases">
+        <h2>Latest Releases</h2>
+        <div class="releases-grid">
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/black-rabbit-season-1-webrip-hindi-full-series/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/4e9CraVtGY00jLP2YGwsuEtaIjR.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Black Rabbit (Season 1) WEB-DL [Hindi (DD5.1) & English] 1080p 720p & 480p x264 | NF Series</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/the-bads-of-bollywood-season-1-hindi-webrip-all-episodes/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/3Lyy9lbQuEE6RpWep2K1ozcjxjt.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">The Ba***ds of Bollywood (Season 1) WEB-DL [Hindi DD5.1] 4K 1080p 720p & 480p [x264/HEVC] HD | ALL Episodes [NF Series]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/dan-da-dan-season-2-webrip-hindi-full-series/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/6qfZAOEUFIrbUH3JvePclx1nXzz.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Dan Da Dan (Season 2) WEB-DL [Hindi (DD2.0) & Japanese] 1080p 720p & 480p [x264/ESubs] | Crunchyroll Series | [EP-11 Added]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/jhamkudi-2024-hindi-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://catimages.org/images/2025/09/18/Untitled.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Jhamkudi (2024) DS4K WEB-DL [Hindi (2.0) & Gujarati] 4K 1080p 720p & 480p Dual Audio [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/bigg-boss-season-19-hindi-webrip-all-episodes/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://catimages.org/images/2025/08/25/Bigg-Boss-2025-S19-HDHub4u.Ms.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Bigg Boss (Season 19) WEB-DL [Hindi 2.0] 1080p 720p & 480p [x264] HD | [JioHotStar Series] [EP-25 Added]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/zebra-2024-uncut-hindi-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/eR3qyePSUF1UwQQA3Mr8WJfW41a.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Zebra (2024) UNCUT DS4K WEB-DL [Hindi (DD2.0) & Telugu] 4K 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/neighborhood-watch-2025-bluray-hindi-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/n1KcNdCrz5s3ruij9eiT5IARter.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Neighborhood Watch (2025) BluRay [Hindi (DD2.0) & English] 4K 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/gen-v-season-2-hindi-webrip-all-episodes/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/tEv842Nd5uMSavURG4aQO1pNtst.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Gen V (Season 2) WEB-DL [Hindi (DD5.1) & English] 4K 1080p 720p & 480p [x264/10Bit-HEVC] | PrimeVideo Series |  | [EP 1-3 Added]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/elio-2025-hindi-bluray-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/w2ARwtc1zoh0pyfwmyhpZHwuXgK.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Elio (2025) BluRay [Hindi (DD5.1) & English] 4K 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/the-terminal-list-dark-wolf-season-1-hindi-webrip-all-episodes/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/9mYeRoWguq5etbwJRdF8BXFKiF.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">The Terminal List: Dark Wolf (Season 1) WEB-DL [Hindi (DD5.1) & English] 4K 1080p 720p & 480p [x264/10Bit-HEVC] | PrimeVideo Series |  | [EP-6 Added]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/khalnigranaaya-2025-webrip-hindi-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://catimages.org/images/2025/09/17/Khalnigranaaya-Poster-HDhub4u.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Khalnigranaaya (2025) WEB-DL [Hindi DD2.0] 1080p 720p & 480p [x264] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/dan-da-dan-season-1-bluray-hindi-full-series/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/6qfZAOEUFIrbUH3JvePclx1nXzz.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Dan Da Dan (Season 1) BluRay [Hindi (DD2.0) & English] 1080p 720p & 480p [x264/ESubs] | Full Series</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/chalo-jeete-hain-2018-webrip-hindi-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/AtL7vqN4N4CQkZxkOIGFJGS1ZLa.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Chalo Jeete Hain (2018) WEB-DL [Hindi DD5.1] 1080p 720p & 480p [x264] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/alien-earth-season-1-hindi-webrip-all-episodes/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/df99KX4saul55rPGEJdcj4hL95G.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Alien: Earth (Season 1) WEB-DL [Hindi (DD5.1) & English] 4K 1080p 720p & 480p [x264/10Bit-HEVC] | FX Series | [EP-7 Added]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/trust-2025-hindi-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/b803hag2QDyHphM6AuSWCjoVVbl.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Trust (2025) WEB-DL [Hindi (5.1) & English] 4K 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/kothalavadi-2025-hindi-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://catimages.org/images/2025/09/16/Kothalavadi-2025-HDHub4u.Ms.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Kothalavadi (2025) WEB-DL [Hindi (DD2.0) & Kannada] 1080p 720p & 480p Dual Audio [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/gen-v-season-1-hindi-webrip-all-episodes/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/uuot1N5AgZ7xRCKgm4ZCwOhgIJu.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Gen V (Season 1) WEB-DL [Hindi (DD5.1) & English] 4K 1080p 720p & 480p [x264/10Bit-HEVC] | PrimeSeries | [ALL Episodes]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/doctor-2021-uncut-hindi-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/8lVTzzkTjC7ONDScmRbQxQzAaH0.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Doctor (2021) UNCUT WEB-DL [Hindi (DD2.0) & Tamil] 4K 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/haikyu-the-dumpster-battle-2024-bluray-hindi-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/ntRU0OA4etGGiMMmH1Yw0bnaMdW.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">HAIKYU!! The Dumpster Battle (2024) BluRay [Hindi (DD2.0) & English] 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/king-conqueror-season-1-webrip-hindi-full-series/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/3sFiQAnpWbimSWXLCUCQOUtCoy7.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">King & Conqueror (Season 1) WEB-DL [Hindi (DD2.0) & English] 4K 1080p 720p & 480p [x264/ESubs] | JioHotstar Series | [EP-5 Added]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/cid-season-2-hindi-webrip-all-episodes/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://catimages.org/images/2024/12/22/CID-2024-S02-HDHub4u.Tv.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">CiD (Season 2) WEB-DL [Hindi DD2.0] 1080p 720p & 480p [x264/HEVC] HD | [SonyLiv Series] [EP-78 Added]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/confidence-queen-season-1-hindi-webrip-all-episodes/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/4EhwotYlaCPfTuNUx1sXgpUqJqs.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Confidence Queen (Season 1) WEB-DL [Hindi (DD2.0) & English] 1080p 720p & 480p [x264/ESub] | AMZN Series | [EP-04 Added]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/tarot-2024-webrip-hindi-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/rFeFGbx8tS8KkIbQIMULU2umLUJ.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Tarot (2024) WEB-DL [Hindi (DD2.0) & Korean] 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/mannu-kya-karegga-2025-hindi-line-hdtc-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://catimages.org/images/2025/09/14/Mannu-Kya-Karegga-2025-HDHub4u.Ms.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Mannu Kya? Karegga (2025) V2 HDTC [Hindi (LiNE)] 1080p 720p & 480p [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/the-great-indian-kapil-show-season-3-hindi-webrip-all-episodes/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://catimages.org/images/2025/06/21/The-Great-Indian-Kapil-Show-2025-S03-HDHub4u.Ms.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">The Great Indian Kapil Show (Season 3) WEB-DL [Hindi DD5.1] 1080p 720p & 480p [x264/HEVC] HD | [NF Series] [EP-13 Added]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/mirai-2025-tamil-line-hdtc-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/dDgpfg5DMIYcUKtTFtSHty8CWkr.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Mirai (2025) HQ-HDTC [Tamil (LiNE)] 1080p 720p & 480p [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/ek-chatur-naar-2025-hdtc-hindi-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/apMb2Oz9uvqA19dawmeglKM7THX.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Ek Chatur Naar (2025) HDTC [Hindi (CLEAN)] 1080p 720p & 480p [x264] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/mirai-2025-hindi-line-hdtc-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/28mjgY8UHW96JtOmpgc9lZt5ZFq.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Mirai (2025) HQ-HDTC [Hindi (LiNE) & Telugu (LiNE)] 1080p 720p & 480p Dual Audio [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/demon-slayer-kimetsu-no-yaiba-infinity-castle-2025-hindi-line-hdtc-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/aFRDH3P7TX61FVGpaLhKr6QiOC1.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Demon Slayer: Kimetsu no Yaiba Infinity Castle (2025) HQ-HDTC [Hindi (LiNE) & Japanese] 1080p 720p & 480p Dual Audio [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/jugnuma-2025-hdcam-hindi-clean-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/gtoTPNqPQDrlb22UI6hYeyWxDfT.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Jugnuma (2025) HDCAM [Hindi (CLEAN)] 1080p 720p & 480p [x264/HC-ESub] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/punjabi-aa-gaye-oye-2025-hdtc-punjabi-clean-1080p-720p-480p-x264-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/pfS0P0E2vg0pi7qHFwfykzztm3.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Punjabi Aa Gaye Oye (2025) HDTC [Punjabi (CLEAN)] 1080p 720p & 480p [x264] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/butta-bomma-2023-hindi-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://catimages.org/images/2025/09/12/Butta-Bomma-2023-HDHub4u.Ms.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Butta Bomma (2023) DS4K WEB-DL [Hindi (DD2.0) & Telugu] 4K 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/heer-express-2025-hindi-clean-hdtc-fulll-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/4rgfq74rY9ZuBixODvLoROEphd2.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Heer Express (2025) V2 HDTC [Hindi (CLEAN)] 1080p 720p & 480p [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/saiyaara-2025-hindi-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/z98O8Eqk3JDlCfUhXok1kwz24xl.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Saiyaara (2025) DS4K WEB-DL [Hindi DD5.1] 4K 1080p 720p & 480p [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/do-you-wanna-partner-season-1-hindi-webrip-all-episodes/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/desoUeji3c4EDvSsDOoi7OEKH1a.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Do You Wanna Partner (Season 1) WEB-DL [Hindi DD5.1] 4K 1080p 720p & 480p [x264/HEVC] HD | ALL Episodes [PrimeVideo Series]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/peacemaker-season-2-hindi-webrip-all-episodes/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/yb4F1Oocq8GfQt6iIuAgYEBokhG.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Peacemaker (Season 2) WEB-DL [Hindi (DD2.0) & English] 4K 1080p 720p & 480p [x264/10Bit-HEVC] | HBO Series | [EP-4 Added]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/you-and-everything-else-season-1-webrip-hindi-full-series/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/o6h56VuZMmBDxmpRGwCYqGkMGCj.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">You and Everything Else (Season 1) WEB-DL [Hindi (DD5.1) & English] 1080p 720p & 480p [x264/ESub] | [ALL Episodes] | NF Series</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/the-ritual-2025-hindi-bluray-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/tlBHI5cPeERRGM1h273b0BN3WDU.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">The Ritual (2025) BluRay [Hindi (DD2.0) & English] 4K 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/wolf-king-season-2-webrip-hindi-english-full-series/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://catimages.org/images/2025/09/12/Wolf-King-S02-Poster.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Wolf King (Season 2) WEB-DL [Hindi (DD5.1) & English] 1080p 720p & 480p [x264/ESub] | [ALL Episodes] | NF Series</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/the-wrong-paris-2025-webrip-hindi-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/52G8MVrrcmS7lHjDRnQbJz3VtkW.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">The Wrong Paris (2025) WEB-DL [Hindi (DD5.1) & English] 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/thammudu-2025-hindi-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/5rhjx4KLaLrZNxzsBY8j8U6Pntu.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Thammudu (2025) DS4K WEB-DL [Hindi (DD5.1) & Telugu] 4K 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/ncis-tony-ziva-season-1-webrip-hindi-full-season/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/zNIANQsAs2kbxbzbTTe5dTBzhKe.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">NCIS: Tony & Ziva (Season 1) WEB-DL [Hindi (DD2.0) & English] 4K 1080p 720p & 480p [x264/10Bit-HEVC] | PMPT Series | [EP-04 Added]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/laiye-je-yaarian-2019-webrip-punjabi-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/zXRsiwdffZUZceDeaYRerzI2xqP.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Laiye Je Yaarian (2019) WEB-DL [Punjabi DD2.0] 1080p 720p & 480p [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/chief-of-war-season-1-webrip-english-full-series/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/8Mckh3qJRTzXTQNZtpb133RHmO4.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Chief of War (Season 1) WEB-DL [English DD5.1] 4K 1080p 720p & 480p [x264/10Bit-HEVC] | AppleTV Series | [EP-8 Added]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/death-note-season-1-bluray-hindi-full-series/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/tCZFfYTIwrR7n94J6G14Y4hAFU6.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Death Note (Season 1) BluRay [Hindi (DD2.0) & English] 1080p 720p & 480p [x264/Esubs] | [EP-8 Added]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/nobody-2-2025-hindi-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/iyxwxDZCpIm0vIORaHpmgJv2BGF.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Nobody 2 (2025) DS4K WEB-DL [Hindi (DD5.1) & English] 4K 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/kontrabida-academy-2025-hindi-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/uiW2ff73RZzPABKtnjW5wmt43CU.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Kontrabida Academy (2025) WEB-DL [Hindi (DD5.1) & English] 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/coolie-2025-hindi-line-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/kr36awqmziEI5mfUElsHB0pj9zP.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Coolie (2025) DS4K WEB-DL [Hindi (LiNE) & Tamil] 4K 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/ipc-the-ratnagiri-files-season-1-webrip-hindi-full-series/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/gLm4yud1TbTNzuvPpdgP00HE0CE.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">IPC – The Ratnagiri Files (Season 1) WEB-DL [Hindi 2.0] 1080p 720p & 480p x264 | Full Series</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/the-girlfriend-season-1-webrip-hindi-full-series/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/ktrp3tdZ5IQpFux4nLy8z70bt3n.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">The Girlfriend (Season 1) WEB-DL [Hindi (DD5.1) & English] 4K 1080p 720p & 480p [x264/10Bit-HEVC] | [ALL Episodes] | PrimeVideo Series</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/su-from-so-2025-kannada-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/a9v6QSFClDqGX2D0YCORp8T1Ji0.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Su from So (2025) WEB-DL [Kannada DD5.1] 4K 1080p 720p & 480p [x264/ESub] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/top-gear-2022-uncut-webrip-hindi-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/uV01eXoqzeao5bkEEg0XwIFS9E.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Top Gear (2022) UNCUT WEB-DL [Hindi (DD2.0) & Telugu] 1080p 720p & 480p Dual Audio [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/jija-sala-jija-2025-webrip-hindi-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/5qehtvUl1qKekFfTf2uBJy7wIGd.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Jija Sala Jija (2025) WEB-DL [Hindi (DD2.0) & Gujarati] 1080p 720p & 480p [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/weapons-2025-english-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/4MVGcnBYTzWQR6J8Z9g3obhZqxf.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Weapons (2025) DS4K WEB-DL [English DD5.1] 4K 1080p 720p & 480p [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/the-conjuring-last-rites-2025-hindi-line-hdtc-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/7JzOmJ1fIU43I3gLHYsY8UzNzjG.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">The Conjuring: Last Rites (2025) V2 HDTC [Hindi (LiNE) & Multi] 1080p 720p & 480p Multi Audio [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/sakamoto-days-season-1-hindi-webrip-all-episodes/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/qTNIxDIzKjLLuS17fxdXjcKAlW7.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">SAKAMOTO DAYS (Season 1) WEB-DL [Hindi (DD5.1) & English] 1080p 720p & 480p [x264/ESub] | NF Series | [EP-20 Added]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/beyond-the-bar-season-1-hindi-webrip-all-episodes/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://catimages.org/images/2025/08/03/Beyond-the-Bar-2025-S01-HDHub4u.Ms.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Beyond the Bar (Season 1) WEB-DL [Hindi (DD2.0) & English] 1080p 720p & 480p [x264/ESub] | [ALL Episodes] | NF Series</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/mehar-2025-hdtc-punjabi-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/9CXI9xvSOeURHrgoEHpoGaH1AOa.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Mehar (2025) HDTC [Punjabi (LiNE)] 1080p 720p & 480p [x264] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/inspector-zende-2025-hindi-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/uY6xBuKMDMFNQHhGdlEU1NP4gYO.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Inspector Zende (2025) WEB-DL [Hindi DD5.1] 4K 1080p 720p & 480p [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/tehran-2025-hindi-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/pK605FvzNHTHv1M5Kqq7jqHbFK4.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Tehran (2025) WEB-DL [Hindi DD5.1] 4K 1080p 720p & 480p [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/madharaasi-2025-hindi-clean-hdts-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/troeVi83qKMQ8u8P2KLDflaHKbj.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Madharaasi (2025) HDTS [Hindi (CLEAN)] 1080p 720p & 480p [x264/HEVC] | Full Movie [Dil Madharaasi]</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/ufff-yeh-siyapaa-2025-hdtc-hindi-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/6ntsWm5J9S45ItTBjQvNRy3wWfY.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Ufff Yeh Siyapaa (2025) HDTC [Hindi (LiNE)] 1080p 720p & 480p [x264] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/detective-ujjwalan-2025-hindi-org-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/gIBT7BadWhhijGEf8i5LzPCpT2h.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Detective Ujjwalan (2025) WEB-DL [Hindi (DD5.1) & Malayalam] 4K 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/baaghi-4-2025-hindi-line-hdtc-fulll-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/u2YEFW5o2Y7RAw2K4hSA4TEXF3Q.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Baaghi 4 (2025) V2 HQ-HDTC [Hindi (LiNE)] 1080p 720p & 480p [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/the-bengal-files-2025-hindi-clean-hdts-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/3gbZh1S735CLz7NwFRb7bycUWkP.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">The Bengal Files (2025) HDTS [Hindi (CLEAN)] 1080p 720p & 480p [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/the-ex-wife-season-2-webrip-hindi-full-series/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/uSgSdrwl857vbG7b0cNV5ITX392.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">The Ex-Wife (Season 2) WEB-DL [Hindi (DD2.0) & English] 1080p 720p & 480p x264 | Full Series</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/wednesday-season-2-hindi-webrip-all-episodes/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/aamw6JjKwTy6bdviyIcFKekSD6x.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Wednesday (Season 2) WEB-DL [Hindi (DD5.1) & English] 4K 1080p 720p & 480p [x264/10Bit-HEVC] | [ALL Episodes] | NF Series</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/lokah-chapter-1-chandra-2025-hindi-org-hdtc-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/mVLgxigdqMEyluylocqYTZW8uP.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Lokah Chapter 1: Chandra (2025) HDTC [Hindi-Malayalam-Tamil-Telugu-Kannada] (ORG-DD2.0) 1080p 720p & 480p Multi Audio [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/the-fantastic-four-first-steps-2025-hindi-line-hdrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/uhPYs2syfbNG8O0elrrdLtuaD4a.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">The Fantastic Four: First Steps (2025) HDRip [Hindi (LiNE) & English] 1080p 720p & 480p Dual Audio [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/vash-level-2-2025-hindi-line-hdtc-fulll-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/4kFKAGcyEAMg6M5OegMLdTLcROn.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Vash Level 2 (2025) V2 HDTC [Hindi (LiNE) & Gujarati (LiNE)] 1080p 720p & 480p Dual Audio [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/ne-zha-2-2025-hindi-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/5lUmWTGkEcYnXujixXn31o9q2T0.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Ne Zha 2 (2025) WEB-DL [Hindi (DD5.1) & Chinese] 4K 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/thunderbolts-2025-hindi-bluray-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/1I0ORYrbqZxtKmuwsoRIaajUvBg.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Thunderbolts* (2025) BluRay [Hindi (DD5.1) & English] 4K 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/vash-2023-gujarati-webrip-fulll-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/u7M4LAaFVcwLr3sLsuORHPncTup.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Vash (2023) DS4K WEB-DL [Gujarati 2.0] 4K 1080p 720p & 480p [x264/HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/rangasthalam-2018-uncut-hindi-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://catimages.org/images/2025/08/25/Rangasthalam-2018-HDHub4u.Ms.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Rangasthalam (2018) UNCUT DS4K WEB-DL [Hindi (DD2.0) & Telugu] 4K 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/superman-2025-hindi-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/1H9hdeRoniz30RKhyr1uLdBTfpG.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Superman (2025) iMAX DS4K WEB-DL [Hindi (DD5.1) & English] 4K 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/f1-the-movie-2025-hindi-org-webrip-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/vqBmyAj0Xm9LnS1xe1MSlMAJyHq.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">F1: The Movie (2025) DS4K WEB-DL [Hindi (DD5.1) & English] 4K 1080p 720p & 480p Dual Audio [x264/10Bit-HEVC] | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/life-is-beautiful-1997-bluray-dual-audio-hindi-x264-hd-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://imgshare.info/images/2025/09/18/Life-Is-Beautiful-1997.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Life Is Beautiful (1997) BluRay Dual Audio [Hindi DD 2.0 & English] 1080p  720p & 480p x264 HD | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/leap-year-2010-bluray-dual-audio-hindi-x264-hd-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://imgshare.info/images/2025/09/18/Leap-Year-2010.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Leap Year (2010) BluRay Dual Audio [Hindi DD 5.1 & English] 1080p 720p & 480p x264 HD | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/evangelion-3-0-you-can-not-redo-2012-web-dl-dual-audio-hindi-x264-hd-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://imgshare.info/images/2025/09/18/Evangelion.3.33.You.Can.Not.Redo.2012.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Evangelion 3.0 You Can Not Redo (2012) Web-DL Dual Audio [Hindi DD 5.1 & English] 1080p 720p & 480p x264 HD | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/evangelion-1-11-you-are-alone-2007-web-dl-dual-audio-hindi-x264-hd-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://imgshare.info/images/2025/09/18/Evangelion-1.11-You-Are-Alone-2007.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Evangelion 1.11 You Are Alone (2007) WEB-DL Dual Audio [Hindi DD 5.1 & English] 1080p 720p & 480p x264 HD | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/beirut-2018-bluray-dual-audio-hindi-org-2-0-english-x264-10bit-hd-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://imgshare.info/images/2025/09/18/Beirut-2018.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Beirut (2018) BluRay Dual Audio [Hindi (ORG 2.0) & English] 1080p 720p 480p [x264] HD | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/beckett-2021-web-dl-dual-audio-hindi-x264-hd-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://imgshare.info/images/2025/09/18/Beckett.2021..jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Beckett (2021) WEB-DL Dual Audio [Hindi DD5.1 & English] 1080p 720p 480p x264 HD | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/apharan-2018-hindi-season-1-complete-720p-hdrip-1-9gb/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://image.tmdb.org/t/p/w342/18gAXh0FIepWN73Zvycoit0Cedm.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Apharan (Season 1) WEB-DL [Hindi DD2.0] 1080p 720p & 480p x264 | ALT Series</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+            <div class="movie-card">
+                <a href="https://hdhub4u.florist/not-another-teen-movie-2001-bluray-hindi-dd2-0-english-dual-audio-x264-esubs-hd-full-movie/" target="_blank">
+                    <div class="movie-poster" style="background-image: url('https://imgshare.info/images/2025/09/17/Not-Another-Teen-Movie-2001.jpg'); background-size: cover; background-position: center;"></div>
+                </a>
+                <div class="movie-title">Not Another Teen Movie (2001) BluRay [Hindi DD2.0 & English] Dual Audio 1080p 720p & 480p x264 ESubs HD | Full Movie</div>
+                <div class="movie-details">No details available</div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Disclaimer Popup -->
+    <div class="disclaimer" id="disclaimer">
+        <p>This is a sample site for educational purposes only. Do not use for illegal activities.</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const movieCards = document.querySelectorAll('.movie-card');
+
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                movieCards.forEach(card => {
+                    const title = card.querySelector('.movie-title').textContent.toLowerCase();
+                    const details = card.querySelector('.movie-details').textContent.toLowerCase();
+                    if (title.includes(searchTerm) || details.includes(searchTerm)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    alert('Navigating to ' + this.textContent + ' category');
+                });
+            });
+
+            document.querySelector('.disclaimer').addEventListener('click', function() {
+                this.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
